@@ -83,6 +83,7 @@
   let lenis = null;
   if (!reduce && window.Lenis) {
     lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
+    if (!window.__siteReady) { lenis.stop(); document.addEventListener("site:ready", () => lenis.start(), { once: true }); }
     if (hasGsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
       lenis.on("scroll", ScrollTrigger.update);
@@ -212,8 +213,11 @@
     })();
   }
 
+  // L'accueil s'anime quand l'écran de lancement s'efface (voir index.html).
+  const whenReady = (fn) => (window.__siteReady ? fn() : document.addEventListener("site:ready", fn, { once: true }));
   if (hasGsap && !reduce) {
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    const tl = gsap.timeline({ defaults: { ease: "expo.out" }, paused: true });
+    whenReady(() => tl.play());
     tl.from(chars, { yPercent: 110, opacity: 0, duration: 1.4, stagger: 0.045 })
       .from(".hero__intro > *", { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, "-=0.9")
       .from(".nav", { y: -20, opacity: 0, duration: 0.8 }, "-=0.9");

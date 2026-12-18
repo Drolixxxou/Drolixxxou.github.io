@@ -21,8 +21,60 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("is-loading");</script>
 </head>
 <body>
+  <!-- Écran de lancement : pourcentage de 0 à 100 % pendant que le site se charge derrière le flou -->
+  <div class="loader" aria-hidden="true">
+    <p class="loader__pct"><span class="loader__num">0</span>&#8239;%</p>
+    <span class="loader__bar"><span class="loader__fill"></span></span>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement, el = document.querySelector(".loader");
+      var num = el.querySelector(".loader__num"), fill = el.querySelector(".loader__fill");
+      var loaded = document.readyState === "complete";
+      addEventListener("load", function () { loaded = true; });
+      var out = function (t) { return 1 - Math.pow(1 - t, 3); };   // arrive en ralentissant
+      var inn = function (t) { return t * t; };                    // part doucement puis accélère
+      // [début ms, fin ms, de, à, courbe] : 0→33 lent, pause sur 33, →70 avec un ralenti, →99, puis 100
+      var steps = [
+        [0, 1300, 0, 33, out],
+        [1300, 2300, 33, 33, out],
+        [2300, 3300, 33, 70, out],
+        [3300, 3750, 70, 72, out],
+        [3750, 4450, 72, 99, inn],
+        [4450, 4700, 99, 99, out]
+      ];
+      var END = 4700, t0 = performance.now(), done = false;
+      function value(t) {
+        for (var i = 0; i < steps.length; i++) {
+          var s = steps[i];
+          if (t < s[1]) return s[2] + (s[3] - s[2]) * s[4]((t - s[0]) / (s[1] - s[0]));
+        }
+        return 99;
+      }
+      function show(v) { num.textContent = Math.floor(v); fill.style.transform = "scaleX(" + v / 100 + ")"; }
+      function finish() {
+        done = true; show(100);
+        setTimeout(function () {
+          el.classList.add("is-out");
+          root.classList.remove("is-loading");
+          window.__siteReady = true;
+          document.dispatchEvent(new Event("site:ready"));
+          setTimeout(function () { el.remove(); }, 1400);
+        }, 220);
+      }
+      (function frame(now) {
+        if (done) return;
+        var t = now - t0;
+        show(value(t));
+        // reste sur 99 % tant que le site n'a pas fini de charger (10 s au plus)
+        if (t >= END && (loaded || t > 10000)) return finish();
+        requestAnimationFrame(frame);
+      })(t0);
+    })();
+  </script>
   <div class="cursor" aria-hidden="true"><span class="cursor__box"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><span class="cursor__af">AF</span></span><span class="cursor__dot"></span></div>
   <div class="preview" aria-hidden="true"><div class="preview__inner"></div></div>
 
