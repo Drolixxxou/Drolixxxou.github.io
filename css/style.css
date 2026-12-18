@@ -409,6 +409,7 @@ html.has-cursor .setup__canvas { cursor: none; }
 .form .btn { justify-self: start; }
 .form__status { margin: 0; min-height: 1.5em; color: var(--mist); }
 .form__status.is-error { color: #FF9C8A; }
+.form__status a { color: var(--yellow); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 
 /* ============ Lecteur vidéo ============ */
 .player { width: min(1100px, 92vw); padding: 0; border: 0; overflow: visible; background: transparent; color: var(--cream); }

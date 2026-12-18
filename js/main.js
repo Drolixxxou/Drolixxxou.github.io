@@ -462,47 +462,68 @@
   /* Musique éteinte par défaut : le visiteur l'allume avec le bouton « Son ». */
   toggleSound(false);
 
-  /* ---------- Formulaire : envoi vers bekdasn85@gmail.com via FormSubmit ---------- */
+  /* ---------- Formulaire : envoi vers bekdasn85@gmail.com ----------
+     Web3Forms si la clé est renseignée, sinon FormSubmit. Si l'envoi échoue
+     (service injoignable, délai dépassé), le visiteur ouvre sa propre
+     messagerie avec le message déjà écrit : il n'est jamais perdu. */
+  const MAIL = "bekdasn85@gmail.com";
+  const WEB3FORMS_KEY = ""; // clé publique Web3Forms liée à MAIL (faite pour être dans la page)
   const form = $(".form"), status = $(".form__status");
+
+  const say = (text, isError, mailto) => {
+    status.classList.toggle("is-error", !!isError);
+    status.textContent = text;
+    if (mailto) {
+      const a = document.createElement("a");
+      a.href = mailto;
+      a.textContent = "Ouvrir ma messagerie";
+      status.append(" ", a);
+    }
+  };
+
+  const send = ({ nom, email, message }) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    const subject = `Portfolio : message de ${nom}`;
+    const opts = (body) => ({
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+      signal: ctrl.signal
+    });
+    const req = WEB3FORMS_KEY
+      ? fetch("https://api.web3forms.com/submit", opts({
+          access_key: WEB3FORMS_KEY, subject, from_name: "Portfolio de Naïl Bekdas",
+          name: nom, email, replyto: email, message, botcheck: ""
+        }))
+      : fetch(`https://formsubmit.co/ajax/${MAIL}`, opts({
+          nom, email, message, _subject: subject, _replyto: email, _template: "table"
+        }));
+    return req
+      .then((r) => r.json().then((j) => {
+        if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "refus");
+      }))
+      .finally(() => clearTimeout(timer));
+  };
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = new FormData(form);
+    const nom = String(data.get("nom") || "").trim();
     const email = String(data.get("email") || "").trim();
-    if (!String(data.get("nom")).trim() || !email || !String(data.get("message")).trim()) {
-      status.textContent = "Remplis ton nom, ton e-mail et ton message.";
-      status.classList.add("is-error"); return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      status.textContent = "Cette adresse e-mail n'a pas l'air complète. Vérifie-la.";
-      status.classList.add("is-error"); return;
-    }
+    const message = String(data.get("message") || "").trim();
+    if (!nom || !email || !message) { say("Remplis ton nom, ton e-mail et ton message.", true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Cette adresse e-mail n'a pas l'air complète. Vérifie-la.", true); return; }
     if (String(data.get("_honey") || "")) return; // champ piège : rempli seulement par les robots
-    status.classList.remove("is-error");
-    status.textContent = "Envoi en cours…";
+    say("Envoi en cours…");
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true;
-    // FormSubmit transmet le message à la boîte Gmail (pas de compte à créer).
-    fetch("https://formsubmit.co/ajax/bekdasn85@gmail.com", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        nom: String(data.get("nom")).trim(),
-        email,
-        message: String(data.get("message")).trim(),
-        _subject: "Portfolio : nouveau message",
-        _replyto: email,
-        _template: "table"
-      })
-    })
-      .then((r) => r.json().then((j) => ({ ok: r.ok && String(j.success) === "true" })))
-      .then(({ ok }) => {
-        if (!ok) throw new Error("refus");
-        form.reset();
-        status.textContent = "Message envoyé. Je te réponds vite.";
-      })
+    send({ nom, email, message })
+      .then(() => { form.reset(); say("Message envoyé. Je te réponds vite."); })
       .catch(() => {
-        status.classList.add("is-error");
-        status.textContent = "Le message n'est pas parti. Écris-moi directement à bekdasn85@gmail.com.";
+        const mailto = `mailto:${MAIL}?subject=${encodeURIComponent(`Portfolio : message de ${nom}`)}`
+          + `&body=${encodeURIComponent(`${message}\n\n${nom}, ${email}`)}`;
+        say("Le message n'est pas parti. Envoie-le depuis ta messagerie, il est déjà écrit :", true, mailto);
       })
       .finally(() => { btn.disabled = false; });
   });
