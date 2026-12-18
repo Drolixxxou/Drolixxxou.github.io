@@ -69,20 +69,20 @@ section { padding: clamp(5rem, 12vw, 10rem) var(--pad) 0; }
 .section-head p { margin: 0; color: var(--mist); max-width: 40ch; }
 
 /* ============ Curseur + traînée ============ */
-.trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
-.cursor { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; }
-.cursor__dot, .cursor__ring { position: fixed; top: 0; left: 0; border-radius: 50%; }
-.cursor__dot { width: 8px; height: 8px; background: var(--cream); }
-.cursor__ring {
-  width: 38px; height: 38px;
-  border: 1.5px solid var(--yellow);
-  transition: width .35s var(--ease), height .35s var(--ease), background-color .35s var(--ease), border-color .35s;
-}
-.cursor.is-hover .cursor__ring { width: 70px; height: 70px; background: rgba(255, 255, 0, .16); border-color: transparent; }
+.cursor { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; transition: opacity .2s; }
+.cursor__box { position: fixed; top: 0; left: 0; }
+.cursor__box > .tl, .cursor__box > .tr, .cursor__box > .bl, .cursor__box > .br { position: absolute; width: 12px; height: 12px; border: 0 solid var(--yellow); }
+.cursor__box > .tl { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
+.cursor__box > .tr { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
+.cursor__box > .bl { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
+.cursor__box > .br { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+.cursor__af { position: absolute; left: 0; top: -1.3rem; font-size: .7rem; font-weight: 650; color: var(--yellow); opacity: 0; transition: opacity .25s; }
+.cursor__box.is-lock .cursor__af { opacity: 1; }
+.cursor__dot { position: fixed; top: -2.5px; left: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--yellow); }
 .cursor.is-hidden { opacity: 0; }
 html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor .compare { cursor: none; }
 html.has-cursor input, html.has-cursor textarea { cursor: text; }
-@media (pointer: coarse) { .cursor, .trail { display: none; } }
+@media (pointer: coarse) { .cursor { display: none; } }
 
 /* Aperçu qui suit le curseur sur la liste des projets */
 .preview {
@@ -247,22 +247,37 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .feature__title { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 650; font-variation-settings: "opsz" 72, "wdth" 85; }
 .feature__meta { color: var(--mist); }
 
-.projects__list { list-style: none; margin: 0; padding: 0; }
+/* Liste : de l'air entre les projets et un trait jaune très fin pour les séparer
+   (exception voulue par Naïl à la règle « pas de séparateurs »). */
+.projects__list { --inset: clamp(1rem, 2vw, 1.75rem); list-style: none; margin: 0 calc(-1 * var(--inset)); padding: 0; }
+.project { position: relative; }
+.project + .project::before {
+  content: ""; position: absolute; top: 0; left: var(--inset); right: var(--inset);
+  height: 1px; background: rgba(255, 255, 0, .5); transition: opacity .3s;
+}
+.project:hover::before, .project:hover + .project::before,
+.project:focus-within::before, .project:focus-within + .project::before { opacity: 0; }
 .project__link {
-  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 9.5rem;
   gap: .4rem 2rem; align-items: baseline;
-  padding: clamp(1.1rem, 2.2vw, 1.8rem) 0;
-  text-decoration: none; background: none; border: 0; width: 100%; text-align: left;
+  padding: clamp(1.8rem, 3.4vw, 3rem) var(--inset);
+  text-decoration: none; background: none; border: 0; border-radius: 10px; width: 100%; text-align: left;
+  color: var(--yellow); font: inherit;
+  transition: transform .5s var(--ease), background-color .35s, color .35s;
 }
 .project__title {
   font-size: clamp(1.7rem, 3.6vw, 3.2rem); line-height: 1; font-weight: 600;
   font-variation-settings: "opsz" 72, "wdth" 85;
   letter-spacing: -.015em;
-  transition: transform .5s var(--ease), color .3s;
 }
-.project__meta { color: var(--mist); }
-.project__year { color: var(--mist); font-variant-numeric: tabular-nums; text-align: right; }
-.project__link:hover .project__title, .project__link:focus-visible .project__title { transform: translateX(.6rem); color: var(--yellow); }
+.project__meta { line-height: 1.4; }
+.project__year { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+/* Survol : toute la ligne devient une carte jaune qui grossit légèrement */
+.project__link:hover, .project__link:focus-visible {
+  position: relative; z-index: 1; transform: scale(1.02);
+  background: var(--yellow); color: var(--night); outline: none;
+}
+@media (prefers-reduced-motion: reduce) { .project__link:hover, .project__link:focus-visible { transform: none; } }
 
 /* ============ Galerie étalonnage ============ */
 .gallery { padding-right: 0; }

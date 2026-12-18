@@ -107,63 +107,62 @@
     });
   });
 
-  /* ---------- Curseur et traînée ---------- */
+  /* ---------- Curseur « viseur » : les coins d'un cadre de caméra ----------
+     Au repos, un petit cadre suit la souris avec un léger retard.
+     Sur un lien, un bouton ou une image, il fait la mise au point dessus et l'entoure. */
   const mouse = { x: innerWidth / 2, y: innerHeight / 2, seen: false };
-  const cursor = $(".cursor"), dot = $(".cursor__dot"), ring = $(".cursor__ring");
-  const canvas = $(".trail"), c2d = canvas.getContext("2d");
-  const points = [];
-  let ringX = mouse.x, ringY = mouse.y;
-
-  function sizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
-    c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
+  const cursor = $(".cursor"), dot = $(".cursor__dot"), box = $(".cursor__box");
+  const vf = { x: mouse.x - 20, y: mouse.y - 20, w: 40, h: 40 };
+  let lagX = mouse.x, lagY = mouse.y, target = null;
 
   if (fine) {
     document.documentElement.classList.add("has-cursor");
-    sizeCanvas();
-    addEventListener("resize", sizeCanvas);
     addEventListener("pointermove", (e) => {
       mouse.x = e.clientX; mouse.y = e.clientY;
-      if (!mouse.seen) { mouse.seen = true; ringX = mouse.x; ringY = mouse.y; }
-      if (!reduce) points.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (!mouse.seen) { mouse.seen = true; lagX = mouse.x; lagY = mouse.y; vf.x = mouse.x - 20; vf.y = mouse.y - 20; }
     });
     document.addEventListener("pointerleave", () => cursor.classList.add("is-hidden"));
     document.addEventListener("pointerenter", () => cursor.classList.remove("is-hidden"));
 
+    // Éléments sur lesquels le viseur fait la mise au point (s'ils ne sont pas trop grands)
+    const lockSel = "a, button, .magnetic, label";
     const hoverSel = "a, button, .magnetic, .compare, .gallery__track, .leaflet-container, .setup__canvas";
-    document.addEventListener("pointerover", (e) => { if (e.target.closest(hoverSel)) cursor.classList.add("is-hover"); });
-    document.addEventListener("pointerout", (e) => { if (e.target.closest(hoverSel)) cursor.classList.remove("is-hover"); });
+    document.addEventListener("pointerover", (e) => {
+      cursor.classList.toggle("is-hover", Boolean(e.target.closest(hoverSel)));
+      const el = e.target.closest(lockSel);
+      if (el) {
+        const r = el.getBoundingClientRect();
+        target = r.width < innerWidth * 0.7 && r.height < innerHeight * 0.7 ? el : null;
+      } else target = null;
+    });
 
     // Une fenêtre ouverte en grand (photo, vidéo) passe au-dessus de toute la page :
-    // le curseur et sa traînée y sont déplacés pour rester visibles par-dessus.
+    // le curseur y est déplacé pour rester visible par-dessus.
     const cursorHome = cursor.parentNode;
     function placeCursor() {
       const host = document.querySelector("dialog[open]") || cursorHome;
       if (cursor.parentNode === host) return;
-      if (host === cursorHome) cursorHome.prepend(canvas, cursor);
-      else host.append(canvas, cursor);
+      if (host === cursorHome) cursorHome.prepend(cursor);
+      else host.append(cursor);
     }
 
-    const LIFE = 420; // durée de vie d'un point de la traînée (ms)
     (function loop() {
-      const now = performance.now();
       placeCursor();
-      dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px) translate(-50%, -50%)`;
-      ringX += (mouse.x - ringX) * 0.16; ringY += (mouse.y - ringY) * 0.16;
-      ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-
-      while (points.length && now - points[0].t > LIFE) points.shift();
-      c2d.clearRect(0, 0, innerWidth, innerHeight);
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1], b = points[i];
-        const life = 1 - (now - b.t) / LIFE;
-        c2d.strokeStyle = `rgba(255, 255, 0, ${life * 0.6})`;
-        c2d.lineWidth = 1 + life * 5;
-        c2d.lineCap = "round";
-        c2d.beginPath(); c2d.moveTo(a.x, a.y); c2d.lineTo(b.x, b.y); c2d.stroke();
-      }
+      if (target && !target.isConnected) target = null;
+      dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
+      const k = reduce ? 1 : 0.25;
+      lagX += (mouse.x - lagX) * k; lagY += (mouse.y - lagY) * k;
+      let tx, ty, tw, th;
+      if (target) {
+        const r = target.getBoundingClientRect();
+        tx = r.left - 8; ty = r.top - 8; tw = r.width + 16; th = r.height + 16;
+      } else { tw = th = 40; tx = lagX - 20; ty = lagY - 20; }
+      const f = reduce ? 1 : target ? 0.2 : 0.3;
+      vf.x += (tx - vf.x) * f; vf.y += (ty - vf.y) * f;
+      vf.w += (tw - vf.w) * f; vf.h += (th - vf.h) * f;
+      box.style.transform = `translate(${vf.x}px, ${vf.y}px)`;
+      box.style.width = `${vf.w}px`; box.style.height = `${vf.h}px`;
+      box.classList.toggle("is-lock", Boolean(target));
       requestAnimationFrame(loop);
     })();
 
