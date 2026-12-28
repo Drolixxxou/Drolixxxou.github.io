@@ -535,3 +535,31 @@ html.is-loading .loader, .loader.is-out {
 /* l'accueil arrive flou et un peu trop près, puis se met au point pendant le fondu */
 .hero { transition: filter 1.3s var(--ease), transform 1.5s var(--ease); }
 html.is-loading .hero { filter: blur(14px); transform: scale(1.05); }
+
+/* ============ Annonce de recherche de stage : bulle qui sort du nom ============ */
+.hero__id { position: relative; }
+.stage {
+  position: absolute; z-index: 2; left: min(27vw, calc(100% - 26.5rem)); bottom: calc(50% + 2.6rem); width: 26.5rem;
+  padding: 1.15rem 1.35rem 1.25rem; border-radius: 10px 10px 10px 0;
+  background: var(--yellow); color: var(--night); text-decoration: none; line-height: 1.35;
+}
+.stage::after {
+  content: ""; position: absolute; left: 0; top: calc(100% - 1px);
+  border-style: solid; border-width: 24px 24px 0 0; border-color: var(--yellow) transparent transparent;
+}
+.stage strong { display: block; margin: 0 0 .45rem; font-size: 1.7rem; line-height: 1.05; font-weight: 700; font-variation-settings: "opsz" 72, "wdth" 85; }
+.stage__go { display: inline-block; margin-top: .7rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.stage:hover .stage__go { text-decoration-thickness: 3px; }
+@media (max-width: 900px) {
+  .stage { left: 0; bottom: calc(100% + 2.2rem); width: min(22rem, 100%); }
+  .stage__br { display: none; }
+  .hero { padding-top: 20rem; }
+}
+
+/* ============ Étalonnage : comparateur en haut de la section ============ */
+.gallery__compare { padding-right: var(--pad); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+/* ============ En plus ============ */
+.h3 { margin: 0; font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1; font-weight: 650; font-variation-settings: "opsz" 72, "wdth" 85; letter-spacing: -.015em; color: var(--yellow); }
+.extra__part { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.extra__part + .extra__part { margin-top: clamp(4rem, 9vw, 8rem); }

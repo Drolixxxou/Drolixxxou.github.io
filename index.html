@@ -85,6 +85,8 @@
       <a href="#etalonnage">Étalonnage</a>
       <a href="#parcours">Parcours</a>
       <a href="#setup">Setup</a>
+      <a href="#competences">Logiciels</a>
+      <a href="#en-plus">En plus</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="sound magnetic" type="button" aria-pressed="false" aria-label="Activer la musique d'ambiance">
@@ -98,10 +100,14 @@
   <main id="top">
     <!-- ACCUEIL -->
     <section class="hero">
+      <div class="hero__id">
       <h1 class="hero__name" aria-label="Naïl Bekdas">
         <span class="hero__line" data-split>Naïl</span>
         <span class="hero__line hero__line--indent" data-split>Bekdas</span>
       </h1>
+        <!-- ANNONCE STAGE : à enlever une fois le stage trouvé -->
+        <a class="stage" href="#contact"><strong>En recherche d'un stage</strong>Montage et post-production, 2&nbsp;à&nbsp;4&nbsp;semaines, <br class="stage__br">entre le 10&nbsp;mai et le 30&nbsp;juillet&nbsp;2027.<br><span class="stage__go">M'écrire</span></a>
+      </div>
       <div class="hero__intro">
         <p class="hero__role">Monteur</p>
         <div class="hero__actions">
@@ -109,24 +115,6 @@
           <a class="btn magnetic" href="#contact">Me contacter</a>
         </div>
       </div>
-    </section>
-
-    <!-- COMPARATEUR LOG / ÉTALONNÉ -->
-    <section class="grade" aria-labelledby="grade-title">
-      <div class="section-head">
-        <h2 id="grade-title" class="h2" data-reveal>Du log à l'image finale</h2>
-      </div>
-      <figure class="compare" style="--pos: 50%">
-        <img class="compare__img" src="assets/img/metro-graded.webp" alt="Rame de métro, version étalonnée aux couleurs contrastées" width="2000" height="1121">
-        <div class="compare__top">
-          <img class="compare__img" src="assets/img/metro-log.webp" alt="La même rame de métro en log, aux couleurs grises et plates" width="2000" height="1121">
-        </div>
-        <span class="compare__tag compare__tag--l" aria-hidden="true">Log</span>
-        <span class="compare__tag compare__tag--r" aria-hidden="true">Étalonné</span>
-        <div class="compare__handle" aria-hidden="true"><span></span></div>
-        <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Position du curseur entre l'image log et l'image étalonnée">
-      </figure>
-      <p class="credit"><span class="credit__by">Étalonné par Naïl Bekdas</span><span class="credit__src">Source de l'image&nbsp;: Nodez</span></p>
     </section>
 
     <!-- PROJETS -->
@@ -148,53 +136,27 @@
       <ul class="projects__list"></ul>
     </section>
 
-    <!-- GALERIE ÉTALONNAGE -->
+    <!-- ÉTALONNAGE : comparateur log / étalonné en haut, galeries dessous -->
     <section class="gallery" id="etalonnage" aria-labelledby="gallery-title">
       <div class="section-head">
         <h2 id="gallery-title" class="h2" data-reveal>Étalonnage</h2>
+        <p>Du log à l'image finale : fais glisser le curseur pour comparer.</p>
+      </div>
+      <div class="gallery__compare">
+      <figure class="compare" style="--pos: 50%">
+        <img class="compare__img" src="assets/img/metro-graded.webp" alt="Rame de métro, version étalonnée aux couleurs contrastées" width="2000" height="1121">
+        <div class="compare__top">
+          <img class="compare__img" src="assets/img/metro-log.webp" alt="La même rame de métro en log, aux couleurs grises et plates" width="2000" height="1121">
+        </div>
+        <span class="compare__tag compare__tag--l" aria-hidden="true">Log</span>
+        <span class="compare__tag compare__tag--r" aria-hidden="true">Étalonné</span>
+        <div class="compare__handle" aria-hidden="true"><span></span></div>
+        <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Position du curseur entre l'image log et l'image étalonnée">
+      </figure>
+      <p class="credit"><span class="credit__by">Étalonné par Naïl Bekdas</span><span class="credit__src">Source de l'image&nbsp;: Nodez</span></p>
       </div>
       <div class="gallery__track gallery__track--video" tabindex="0" aria-label="Vidéos étalonnées, défilement horizontal"></div>
       <div class="gallery__track gallery__track--image" tabindex="0" aria-label="Images étalonnées, défilement horizontal"></div>
-    </section>
-
-    <!-- DESSIN -->
-    <section class="draw" aria-labelledby="draw-title">
-      <div class="draw__text">
-        <h2 id="draw-title" class="h2" data-reveal>Hors montage</h2>
-        <p>Mes effets spéciaux préférés ont toujours été ceux des dinosaures, un de mes plus grands plaisirs de cinéphile. J'en suis tombé amoureux dès le début, avec Jurassic Park de Steven Spielberg.</p>
-      </div>
-      <div class="draw__pics">
-        <img src="assets/img/dessin-dino-voiture.webp" alt="Dessin au crayon d'un dinosaure à crête d'épines, penché au-dessus d'une voiture de parc" width="860" height="1484" loading="lazy">
-        <img src="assets/img/dessin-dino-tetes.webp" alt="Dessin au crayon de deux têtes de dinosaures, un tyrannosaure et un ptéranodon" width="860" height="1484" loading="lazy">
-      </div>
-    </section>
-
-    <!-- DÉVELOPPEMENT -->
-    <section class="dev" aria-labelledby="dev-title">
-      <div class="section-head">
-        <h2 id="dev-title" class="h2" data-reveal>Développement</h2>
-        <p>Les applications que j'utilisais ne me convenaient pas, alors j'ai créé les miennes, pensées pour ce dont j'ai besoin.</p>
-      </div>
-      <ul class="apps">
-        <li class="app">
-          <img class="app__shot" src="assets/img/app-daily-task.webp" width="1200" height="800" loading="lazy" alt="Daily Task : la liste des devoirs sur une seule page, avec la grande horloge">
-          <h3 class="app__name">Daily Task</h3>
-          <p>Mes devoirs sur une seule page, avec rappels, minuteur de concentration et 16 thèmes. Pour Windows, Mac et iPhone.</p>
-          <a class="btn btn--sm" href="https://github.com/Drolixxxou/daily-task" target="_blank" rel="noopener" aria-label="Installer Daily Task : page GitHub"><svg class="btn__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-        </li>
-        <li class="app">
-          <img class="app__shot app__shot--cut" src="assets/img/app-reveil.webp" width="1000" height="660" loading="lazy" alt="Réveil : grande horloge, choix de l'heure du réveil, liste des sonneries et volume de l'alarme">
-          <h3 class="app__name">Réveil</h3>
-          <p>Un réveil pour Windows impossible à ignorer : écran rouge, sonnerie en boucle, et un code à recopier pour l'arrêter.</p>
-          <a class="btn btn--sm" href="https://github.com/Drolixxxou/reveil" target="_blank" rel="noopener" aria-label="Installer Réveil : page GitHub"><svg class="btn__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-        </li>
-        <li class="app">
-          <img class="app__shot" src="assets/img/app-pad-surround.webp" width="1200" height="800" loading="lazy" alt="Pad Surround : le pad carré bleu qui place le son dans les enceintes 5.1">
-          <h3 class="app__name">Pad Surround</h3>
-          <p>Un plugin pour DaVinci Resolve : je bouge un point à la souris et le son se déplace en surround (5.1, 7.1). Fini les keyframes, le mouvement s'enregistre et se rejoue tout seul.</p>
-          <a class="btn btn--sm" href="https://github.com/Drolixxxou/pad-surround" target="_blank" rel="noopener" aria-label="Installer Pad Surround : page GitHub"><svg class="btn__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-        </li>
-      </ul>
     </section>
 
     <!-- PARCOURS -->
@@ -232,25 +194,6 @@
       </div>
     </section>
 
-    <!-- OUTILS -->
-    <section class="tools" aria-labelledby="tools-title">
-      <div class="section-head">
-        <h2 id="tools-title" class="h2" data-reveal>Outils</h2>
-      </div>
-      <ul class="tools__list">
-        <li><img src="https://cdn.simpleicons.org/davinciresolve/FFFF00" alt="" width="28" height="28"><div><strong>DaVinci Resolve</strong><span>Montage, étalonnage, Fusion</span></div></li>
-        <li><img src="https://cdn.simpleicons.org/blender/FFFF00" alt="" width="28" height="28"><div><strong>Blender</strong><span>3D et premiers pas en VFX</span></div></li>
-        <li><img src="https://cdn.simpleicons.org/claude/FFFF00" alt="" width="28" height="28"><div><strong>Claude</strong><span>Je sais l'utiliser pour créer et automatiser</span></div></li>
-        <li><img src="https://cdn.simpleicons.org/obsstudio/FFFF00" alt="" width="28" height="28"><div><strong>OBS Studio et Streamlabs</strong><span>Streams et captation</span></div></li>
-        <li><img src="assets/img/logo-canva.svg" alt="" width="28" height="28"><div><strong>Canva</strong><span>Affiches, miniatures, visuels</span></div></li>
-        <li><img src="https://cdn.simpleicons.org/notion/FFFF00" alt="" width="28" height="28"><div><strong>Notion</strong><span>Organisation des projets</span></div></li>
-      </ul>
-      <div class="tools__more">
-        <p><strong>Matériel de tournage</strong> Canon EOS 850D, caméscope Canon, DJI Osmo Mobile 7, enregistreur Zoom H4, micro Rode NTG2, perche et blimp.</p>
-        <p><strong>Aussi</strong> Genially, Voicemeeter, suites Google et LibreOffice. Français langue maternelle, anglais B1.</p>
-      </div>
-    </section>
-
     <!-- SETUP -->
     <section class="setup" id="setup" aria-labelledby="setup-title">
       <div class="section-head">
@@ -269,6 +212,72 @@
           <div><dt>Écran</dt><dd>AOC Q27G42XE, 27 pouces QHD, 180 Hz</dd></div>
           <div><dt>Clavier et souris</dt><dd>K98SE mécanique, Razer Viper V3 HyperSpeed</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES LOGICIELLES -->
+    <section class="tools" id="competences" aria-labelledby="tools-title">
+      <div class="section-head">
+        <h2 id="tools-title" class="h2" data-reveal>Compétences logicielles</h2>
+      </div>
+      <ul class="tools__list">
+        <li><img src="https://cdn.simpleicons.org/davinciresolve/FFFF00" alt="" width="28" height="28"><div><strong>DaVinci Resolve</strong><span>Montage, étalonnage, Fusion</span></div></li>
+        <li><img src="https://cdn.simpleicons.org/blender/FFFF00" alt="" width="28" height="28"><div><strong>Blender</strong><span>3D et premiers pas en VFX</span></div></li>
+        <li><img src="https://cdn.simpleicons.org/claude/FFFF00" alt="" width="28" height="28"><div><strong>Claude</strong><span>Je sais l'utiliser pour créer et automatiser</span></div></li>
+        <li><img src="https://cdn.simpleicons.org/obsstudio/FFFF00" alt="" width="28" height="28"><div><strong>OBS Studio et Streamlabs</strong><span>Streams et captation</span></div></li>
+        <li><img src="assets/img/logo-canva.svg" alt="" width="28" height="28"><div><strong>Canva</strong><span>Affiches, miniatures, visuels</span></div></li>
+        <li><img src="https://cdn.simpleicons.org/notion/FFFF00" alt="" width="28" height="28"><div><strong>Notion</strong><span>Organisation des projets</span></div></li>
+      </ul>
+      <div class="tools__more">
+        <p><strong>Matériel de tournage</strong> Canon EOS 850D, caméscope Canon, DJI Osmo Mobile 7, enregistreur Zoom H4, micro Rode NTG2, perche et blimp.</p>
+        <p><strong>Aussi</strong> Genially, Voicemeeter, suites Google et LibreOffice. Français langue maternelle, anglais B1.</p>
+      </div>
+    </section>
+
+    <!-- EN PLUS : développement et hors montage -->
+    <section class="extra" id="en-plus" aria-labelledby="extra-title">
+      <h2 id="extra-title" class="h2" data-reveal>En plus</h2>
+      <div class="extra__part">
+        <div class="section-head">
+          <h3 class="h3">Développement</h3>
+          <p>Les applications que j'utilisais ne me convenaient pas, alors j'ai créé les miennes, pensées pour ce dont j'ai besoin.</p>
+        </div>
+      <ul class="apps">
+        <li class="app">
+          <img class="app__shot" src="assets/img/app-daily-task.webp" width="1200" height="800" loading="lazy" alt="Daily Task : la liste des devoirs sur une seule page, avec la grande horloge">
+          <h4 class="app__name">Daily Task</h4>
+          <p>Mes devoirs sur une seule page, avec rappels, minuteur de concentration et 16 thèmes. Pour Windows, Mac et iPhone.</p>
+          <a class="btn btn--sm" href="https://github.com/Drolixxxou/daily-task" target="_blank" rel="noopener" aria-label="Installer Daily Task : page GitHub"><svg class="btn__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        </li>
+        <li class="app">
+          <img class="app__shot app__shot--cut" src="assets/img/app-reveil.webp" width="1000" height="660" loading="lazy" alt="Réveil : grande horloge, choix de l'heure du réveil, liste des sonneries et volume de l'alarme">
+          <h4 class="app__name">Réveil</h4>
+          <p>Un réveil pour Windows impossible à ignorer : écran rouge, sonnerie en boucle, et un code à recopier pour l'arrêter.</p>
+          <a class="btn btn--sm" href="https://github.com/Drolixxxou/reveil" target="_blank" rel="noopener" aria-label="Installer Réveil : page GitHub"><svg class="btn__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        </li>
+        <li class="app">
+          <img class="app__shot" src="assets/img/app-pad-surround.webp" width="1200" height="800" loading="lazy" alt="Pad Surround : le pad carré bleu qui place le son dans les enceintes 5.1">
+          <h4 class="app__name">Pad Surround</h4>
+          <p>Un plugin pour DaVinci Resolve : je bouge un point à la souris et le son se déplace en surround (5.1, 7.1). Fini les keyframes, le mouvement s'enregistre et se rejoue tout seul.</p>
+          <a class="btn btn--sm" href="https://github.com/Drolixxxou/pad-surround" target="_blank" rel="noopener" aria-label="Installer Pad Surround : page GitHub"><svg class="btn__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        </li>
+        <li class="app">
+          <img class="app__shot" src="assets/img/app-zoom-studio.webp" width="1200" height="800" loading="lazy" alt="Zoom Studio : aperçu du zoom, courbe de vitesse modifiable et bibliothèque de whooshs">
+          <h4 class="app__name">Zoom Studio</h4>
+          <p>Des zooms fluides pour DaVinci Resolve : 30 zooms prêts à glisser sur la timeline, une courbe réglable et des whooshs calés sur le mouvement.</p>
+          <a class="btn btn--sm" href="https://github.com/Drolixxxou/zoom-studio" target="_blank" rel="noopener" aria-label="Installer Zoom Studio : page GitHub"><svg class="btn__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        </li>
+      </ul>
+      </div>
+      <div class="extra__part draw">
+        <div class="draw__text">
+          <h3 class="h3">Hors montage</h3>
+          <p>Mes effets spéciaux préférés ont toujours été ceux des dinosaures, un de mes plus grands plaisirs de cinéphile. J'en suis tombé amoureux dès le début, avec Jurassic Park de Steven Spielberg.</p>
+        </div>
+      <div class="draw__pics">
+        <img src="assets/img/dessin-dino-voiture.webp" alt="Dessin au crayon d'un dinosaure à crête d'épines, penché au-dessus d'une voiture de parc" width="860" height="1484" loading="lazy">
+        <img src="assets/img/dessin-dino-tetes.webp" alt="Dessin au crayon de deux têtes de dinosaures, un tyrannosaure et un ptéranodon" width="860" height="1484" loading="lazy">
+      </div>
       </div>
     </section>
 
