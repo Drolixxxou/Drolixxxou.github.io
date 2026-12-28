@@ -470,7 +470,7 @@
      Sans clé, ou si l'envoi échoue, le message est préparé dans la messagerie
      du visiteur (ou dans Gmail) : il n'est jamais perdu. */
   const MAIL = "bekdasn85@gmail.com";
-  const WEB3FORMS_KEY = ""; // clé publique Web3Forms liée à MAIL (faite pour être dans la page)
+  const WEB3FORMS_KEY = "f1d4bc77-6bdd-48d6-a097-64433e469141"; // clé publique Web3Forms liée à MAIL (faite pour être dans la page)
   const form = $(".form"), status = $(".form__status");
 
   const say = (text, isError, links = []) => {
